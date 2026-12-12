@@ -99,6 +99,18 @@ public class Properties
      */
     public static final String BKS_ENABLE_V1 = "org.bouncycastle.bks.enable_v1";
 
+    /**
+     * If set to "true", the BC CertPath validator, X509RevocationChecker and
+     * org.bouncycastle.x509.PKIXCertPathReviewer will attempt to download CRLs over the network
+     * using URIs from each certificate's CRL Distribution Points extension when no CRL from the
+     * stores on the supplied PKIXParameters can satisfy the lookup. The reviewer only does so for a
+     * certificate whose issuer chain verifies back to a trust anchor. Default (unset / "false")
+     * preserves relying entirely on caller-supplied CRL stores. The
+     * org.bouncycastle.pkix.jcajce.PKIXCertPathReviewer copy, used by SignedMailValidator, ships in
+     * bcpkix-jdk18on and is not changed here. Read via {@link #isOverrideSet(String)}.
+     */
+    public static final String X509_ENABLE_CRLDP = "org.bouncycastle.x509.enableCRLDP";
+
     private Properties()
     {
     }
